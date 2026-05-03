@@ -7,11 +7,11 @@ export async function POST(req: Request) {
     try {
         await connectDB();
 
-        // Body se data nikalna
+        //remove from body
         const body = await req.json();
         const { token, password } = body;
 
-        // 1. Validation: Agar password ya token missing ho toh server crash na kare
+        // 1. Validation
         if (!password || !token) {
             return NextResponse.json(
                 { error: "Password aur Token dono zaroori hain." },
@@ -19,7 +19,7 @@ export async function POST(req: Request) {
             );
         }
 
-        // 2. User ko dhoondein jiska token match kare aur expiry baki ho
+        //Search user whoose token is expired
         const user = await User.findOne({
             resetPasswordToken: token,
             resetPasswordExpires: { $gt: Date.now() },
@@ -32,10 +32,10 @@ export async function POST(req: Request) {
             );
         }
 
-        // 3. Naya Password Hash karein (Ab ye crash nahi hoga kyunke humne upar check kar liya hai)
+
         const hashedPassword = await bcrypt.hash(password, 12);
 
-        // 4. Password update karein aur security tokens clear kar dein
+        // 4. Password update and clear security tokens
         user.password = hashedPassword;
         user.resetPasswordToken = undefined;
         user.resetPasswordExpires = undefined;
@@ -47,7 +47,6 @@ export async function POST(req: Request) {
             { status: 200 }
         );
     } catch (error: any) {
-        // Sirf terminal mein error print karein taake debugging ho sakay
         console.error("Reset Password API Error:", error.message);
         return NextResponse.json(
             { error: "Server mein masla hai, dobara koshish karein." },

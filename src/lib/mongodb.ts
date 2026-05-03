@@ -32,7 +32,6 @@ async function dbConnect(): Promise<typeof mongoose> {
         };
 
         cached.promise = mongoose.connect(MONGODB_URI, opts).then((mongoose) => {
-            // Yahan message add kar diya hai
             console.log("✅ MongoDB Connected Successfully!");
             return mongoose;
         });

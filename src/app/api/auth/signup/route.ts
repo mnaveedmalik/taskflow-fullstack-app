@@ -37,20 +37,20 @@ export async function POST(request: NextRequest) {
         // Hash password
         const hashedPassword = await bcrypt.hash(password, 12);
 
-        // Create user - Role default backend se "user" hi jayega
+        // Creating role and default role is user
         const user = await User.create({
             name,
             email,
             password: hashedPassword,
             image: "",
-            role: "user" // Professional way: explicitly define default role
+            role: "user"
         });
 
-        // Create token - AB ROLE BHI SHAMIL HAI
+        // Create token with role
         const token = createToken({
             userId: user._id.toString(),
             email: user.email,
-            role: user.role // Ye role token mein save ho jayega
+            role: user.role // this role will save in token
         });
 
         // Create response with cookie and include image & role
@@ -62,7 +62,7 @@ export async function POST(request: NextRequest) {
                     name: user.name,
                     email: user.email,
                     image: user.image,
-                    role: user.role // Frontend ko role batane ke liye
+                    role: user.role
                 },
                 token,
             },
@@ -73,7 +73,7 @@ export async function POST(request: NextRequest) {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
             sameSite: "lax",
-            maxAge: 60 * 60 * 24 * 7, // 7 days
+            maxAge: 60 * 60 * 24 * 2, // 2 days
             path: "/",
         });
 

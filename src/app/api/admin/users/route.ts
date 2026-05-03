@@ -76,7 +76,7 @@ export async function DELETE(req: Request) {
             return NextResponse.json({ error: "User not found" }, { status: 404 });
         }
 
-        // --- Hierarchy Protection ---
+
         // 1. No one can delete a Super Admin
         if (targetUser.role === "superadmin") {
             return NextResponse.json({ error: "Super Admin cannot be deleted!" }, { status: 403 });

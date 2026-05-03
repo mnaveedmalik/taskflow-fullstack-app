@@ -12,7 +12,7 @@ export async function POST(req: Request) {
         // 1. Check if user exists
         const user = await User.findOne({ email });
         if (!user) {
-            // Security: Email exist karti hai ya nahi, ye hacker ko pata na chale
+
             return NextResponse.json({ message: "If an account exists, a reset link has been sent." });
         }
 
@@ -37,7 +37,7 @@ export async function POST(req: Request) {
         });
 
         // 5. Create Reset URL (FIXED: Removed /auth from path)
-        // Next.js Route Group (auth) URL mein use nahi hota
+
         const resetUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/reset-password/${resetToken}`;
 
         // 6. Send Email

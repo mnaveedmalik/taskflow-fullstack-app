@@ -2,15 +2,12 @@ import jwt from "jsonwebtoken";
 import { NextRequest } from "next/server";
 
 const JWT_SECRET = process.env.JWT_SECRET!;
-
-// 1. Payload mein 'role' add kiya taake security checks asaan hon
+//Add playload roles so that security checks become easy
 export interface TokenPayload {
     userId: string;
     email: string;
     role: string; // Naya field add kiya
 }
-
-// 2. Token banate waqt ab role bhi include hoga
 export function createToken(payload: TokenPayload): string {
     return jwt.sign(payload, JWT_SECRET, { expiresIn: "7d" });
 }

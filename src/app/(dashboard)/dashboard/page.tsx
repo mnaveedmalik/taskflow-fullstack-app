@@ -119,7 +119,7 @@ export default function DashboardPage() {
                 <div className="flex items-center gap-4">
                     <div>
                         <h1 className={`text-3xl font-bold ${titleColor}`}>Dashboard</h1>
-                        <p className={`${subTextColor} mt-1`}>Welcome back! Here's your task overview.</p>
+                        <p className={`${subTextColor} mt-1`}>Welcome! Here's your task overview.</p>
                     </div>
                 </div>
 
@@ -164,12 +164,12 @@ export default function DashboardPage() {
 
             <TaskModal isOpen={isModalOpen} onClose={() => { setIsModalOpen(false); setEditingTask(null); }} onSave={handleSaveTask} editTask={editingTask} />
 
-            {/* --- BEAUTIFUL DELETE CONFIRMATION MODAL --- */}
+            {/* ---  DELETE CONFIRMATION MODAL --- */}
             {isDeleteModalOpen && (
                 <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4 transition-all">
                     <div className={`w-full max-w-sm rounded-2xl p-6 border shadow-2xl animate-in fade-in zoom-in duration-200 ${isDarkMode ? "bg-slate-900 border-slate-800" : "bg-white border-slate-200"}`}>
                         <h2 className={`text-xl font-bold mb-2 ${titleColor}`}>Delete Task?</h2>
-                        <p className="text-slate-500 mb-6 text-sm">Kya aap waqai is task ko hamesha ke liye khatam karna chahte hain? Ye action wapas nahi ho sakega.</p>
+                        <p className="text-slate-500 mb-6 text-sm">Are you sure you want to delete this task permanently? This action cannot be undone.</p>
 
                         <div className="flex gap-3">
                             <button

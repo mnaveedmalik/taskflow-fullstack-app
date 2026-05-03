@@ -16,9 +16,9 @@ export async function PUT(request: NextRequest) {
         const decoded = verifyToken(token);
         if (!decoded) return NextResponse.json({ error: "Invalid token" }, { status: 401 });
 
-        const { image } = await request.json(); // Base64 string yahan aayegi
+        const { image } = await request.json(); // Base64 string 
 
-        // Database mein image update kar rahe hain
+        // update image in database
         const updatedUser = await User.findByIdAndUpdate(
             decoded.userId,
             { image: image },

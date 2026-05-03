@@ -27,7 +27,7 @@ export default function AdminUsersPage() {
     const { user, isDarkMode } = useAuth();
     const router = useRouter();
 
-    // FIXED: Superadmin is now explicitly allowed
+
     useEffect(() => {
         if (user) {
             const allowedRoles = ["admin", "superadmin"];

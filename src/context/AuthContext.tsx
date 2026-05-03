@@ -2,14 +2,12 @@
 
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { useRouter } from "next/navigation";
-
-// 1. User interface mein 'role' add kiya taake TypeScript error khatam ho jaye
 interface User {
     id: string;
     name: string;
     email: string;
     image?: string;
-    role: string; // Naya field add kiya
+    role: string;
 }
 
 interface AuthContextType {

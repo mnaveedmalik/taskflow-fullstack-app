@@ -11,13 +11,13 @@ export async function GET(request: NextRequest) {
         const cookieStore = await cookies();
         const token = cookieStore.get("token")?.value;
 
-        // FIX: Agar token nahi hai, toh 401 ke bajaye 200 bhejien taake console mein RED error na aaye
+
         if (!token) {
             return NextResponse.json({ authenticated: false }, { status: 200 });
         }
 
         const decoded = verifyToken(token);
-        // Agar token invalid hai tab bhi khamoshi se false bhej dein
+        // if token invalid then give false silently
         if (!decoded || !decoded.userId) {
             return NextResponse.json({ authenticated: false }, { status: 200 });
         }

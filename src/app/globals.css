@@ -27,7 +27,7 @@
   }
 }
 
-/* Custom scrollbar - Yeh wese hi rahega */
+/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }

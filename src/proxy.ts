@@ -5,19 +5,17 @@ export function proxy(request: NextRequest) {
     const token = request.cookies.get("token")?.value;
     const path = request.nextUrl.pathname;
 
-    // 1. Public Pages List (Yahan se '/auth' hata diya gaya hai)
+    // 1. Public Pages List 
     const isPublicPage =
         path === "/login" ||
         path === "/signup" ||
         path.startsWith("/forgot-password") ||
         path.startsWith("/reset-password");
-
-    // 2. Agar token NAHI hai aur user PRIVATE page (Dashboard etc) par jana chahe
     if (!token && !isPublicPage) {
         return NextResponse.redirect(new URL("/login", request.url));
     }
 
-    // 3. Agar token HAI aur user Login/Signup par jana chahe toh Dashboard bhej dein
+    //if token available and user want to signUp/login form
     if (token && (path === "/login" || path === "/signup")) {
         return NextResponse.redirect(new URL("/dashboard", request.url));
     }

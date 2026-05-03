@@ -36,14 +36,14 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        // 4. Create token - AB ROLE BHI SHAMIL HAI
+
         const token = createToken({
             userId: user._id.toString(),
             email: user.email,
             role: user.role // Ye line zaroori hai authentication ke liye
         });
 
-        // 5. Create Response - Role field include kar di hai
+        //Create Response - Role field
         const response = NextResponse.json(
             {
                 message: "Login successful",
@@ -52,7 +52,7 @@ export async function POST(request: NextRequest) {
                     name: user.name,
                     email: user.email,
                     image: user.image || "",
-                    role: user.role // Frontend ko role batane ke liye
+                    role: user.role // Frontend role
                 },
             },
             { status: 200 }
