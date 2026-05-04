@@ -63,7 +63,7 @@ export async function DELETE() {
 
         return response;
     } catch (error: any) {
-        console.error("Auth Me DELETE Error:", error.message);
+        console.error("Error in auth delete :", error.message);
         return NextResponse.json({ error: "Logout failed" }, { status: 500 });
     }
 }

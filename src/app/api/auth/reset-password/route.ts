@@ -14,7 +14,7 @@ export async function POST(req: Request) {
         // 1. Validation
         if (!password || !token) {
             return NextResponse.json(
-                { error: "Password aur Token dono zaroori hain." },
+                { error: "Password and Token both are necessary." },
                 { status: 400 }
             );
         }
@@ -27,7 +27,7 @@ export async function POST(req: Request) {
 
         if (!user) {
             return NextResponse.json(
-                { error: "Token ghalat hai ya expire ho chuka hai." },
+                { error: "Token is expire or wrong." },
                 { status: 400 }
             );
         }
@@ -43,13 +43,13 @@ export async function POST(req: Request) {
         await user.save();
 
         return NextResponse.json(
-            { message: "Password kamyabi se tabdeel ho gaya!" },
+            { message: "Password has been reset successfully!" },
             { status: 200 }
         );
     } catch (error: any) {
         console.error("Reset Password API Error:", error.message);
         return NextResponse.json(
-            { error: "Server mein masla hai, dobara koshish karein." },
+            { error: "Error in server, try again." },
             { status: 500 }
         );
     }

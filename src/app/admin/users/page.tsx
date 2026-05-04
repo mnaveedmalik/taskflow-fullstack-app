@@ -84,7 +84,7 @@ export default function AdminUsersPage() {
                             u._id === userId ? { ...u, role: "admin" } : u
                         )
                     );
-                    toast.success("User ko Admin bana diya gaya!");
+                    toast.success("User has been become the admin now !");
                 }
             } catch (err) {
                 toast.error("Server error occurred");
